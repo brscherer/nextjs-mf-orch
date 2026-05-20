@@ -11,4 +11,3 @@ export default function CartWidget() {
     </div>
   );
 }
-// v5

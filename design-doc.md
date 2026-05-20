@@ -379,7 +379,13 @@ nx g @nx/next:app remote-new-app --directory=apps/remote-new-app --routing=false
 - Relative URLs will resolve to host's origin, causing 404s
 - **Mitigation**: Remote components must use absolute URLs for API calls; configure CORS on remote backends
 
-### 5. Runtime Dependency on Remotes
+### 5. Nx Affected Detection Granularity
+- The `@nx/next/plugin` infers projects from Next.js apps but doesn't scope file changes precisely
+- Changing one app may mark all apps as affected in CI
+- **Mitigation**: Nx caching ensures unchanged apps serve from cache instantly; actual build time is minimal
+- **Trade-off accepted**: Simpler configuration over granular affected detection for PoC
+
+### 6. Runtime Dependency on Remotes
 - Host loads remotes at runtime — if remote is down, components fail to load
 - **Mitigation**: Add error boundaries, fallback UI, and health checks
 

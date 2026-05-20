@@ -1,5 +1,0 @@
-{
-  "name": "@org/host",
-  "tags": [],
-  "implicitDependencies": ["@repo/shared"]
-}

@@ -1,0 +1,46 @@
+{
+  "name": "@org/source",
+  "version": "0.0.0",
+  "license": "MIT",
+  "scripts": {
+    "dev": "nx run-many -t dev --parallel=3",
+    "dev:host": "nx dev @org/host",
+    "dev:checkout": "nx dev @org/remote-checkout --port=3001",
+    "dev:dashboard": "nx dev @org/remote-dashboard --port=3002",
+    "build": "nx affected -t build",
+    "build:all": "nx run-many -t build",
+    "lint": "nx affected -t lint",
+    "test": "nx affected -t test",
+    "graph": "nx graph"
+  },
+  "private": true,
+  "devDependencies": {
+    "@babel/core": "^7.14.5",
+    "@babel/preset-react": "^7.14.5",
+    "@module-federation/enhanced": "^2.4.0",
+    "@nx/devkit": "22.7.2",
+    "@nx/js": "22.7.2",
+    "@nx/module-federation": "^22.7.2",
+    "@nx/next": "^22.7.2",
+    "@nx/playwright": "22.7.2",
+    "@nx/react": "22.7.2",
+    "@playwright/test": "^1.36.0",
+    "@swc-node/register": "1.11.1",
+    "@swc/cli": "~0.8.0",
+    "@swc/core": "1.15.8",
+    "@swc/helpers": "0.5.18",
+    "@types/node": "^20.0.0",
+    "@types/react": "^18.0.0",
+    "@types/react-dom": "^18.0.0",
+    "nx": "22.7.2",
+    "prettier": "^3.8.1",
+    "tslib": "^2.3.0",
+    "typescript": "~5.9.2",
+    "webpack": "^5.94.0"
+  },
+  "dependencies": {
+    "next": "^14.2.18",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1"
+  }
+}

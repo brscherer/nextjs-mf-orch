@@ -1,0 +1,83 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  main:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Set Nx SHA for affected detection
+        uses: nrwl/nx-set-shas@v4
+
+      - name: Run Nx affected tasks
+        run: npx nx affected -t build lint test --parallel=3
+
+  deploy:
+    needs: main
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main'
+    strategy:
+      matrix:
+        app:
+          - name: host
+            nxProject: '@org/host'
+            url: 'shell.example.com'
+          - name: remote-checkout
+            nxProject: '@org/remote-checkout'
+            url: 'checkout.example.com'
+          - name: remote-dashboard
+            nxProject: '@org/remote-dashboard'
+            url: 'dashboard.example.com'
+      fail-fast: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: 'pnpm'
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Check if app is affected
+        id: check
+        run: |
+          AFFECTED=$(npx nx show projects --affected -t build | grep -c "${{ matrix.app.name }}" || true)
+          echo "affected=$AFFECTED" >> $GITHUB_OUTPUT
+
+      - name: Build ${{ matrix.app.name }}
+        if: steps.check.outputs.affected != '0'
+        run: npx nx build ${{ matrix.nxProject }}
+
+      - name: Deploy ${{ matrix.app.name }}
+        if: steps.check.outputs.affected != '0'
+        run: |
+          echo "Deploying ${{ matrix.app.name }} to ${{ matrix.app.url }}"
+          # Add your deployment command here
+          # Examples:
+          # - Vercel: npx vercel --prod --token=$VERCEL_TOKEN
+          # - AWS: aws s3 sync dist/ s3://your-bucket
+          # - Docker: docker build -t ${{ matrix.app.name }} . && docker push

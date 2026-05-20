@@ -1,0 +1,28 @@
+{
+  "extends": "./tsconfig.base.json",
+  "compileOnSave": false,
+  "files": [],
+  "references": [
+    {
+      "path": "./apps/host-e2e"
+    },
+    {
+      "path": "./apps/host"
+    },
+    {
+      "path": "./apps/remote-checkout-e2e"
+    },
+    {
+      "path": "./apps/remote-checkout"
+    },
+    {
+      "path": "./apps/remote-dashboard-e2e"
+    },
+    {
+      "path": "./apps/remote-dashboard"
+    },
+    {
+      "path": "./packages/shared"
+    }
+  ]
+}
